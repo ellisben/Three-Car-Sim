@@ -29,14 +29,14 @@ var renderer;
 const RND_ENABLE_SHADOWS = true;
 
 // ----- ENVIRONMENT -----
-const hdrPath = "public/hdr/sky.hdr";
+const hdrPath = "hdr/sky.hdr";
 const texName  = "asphalt_02";
 const texturePaths = {
-    diffuseMap:  `public/textures/floor/${texName}/${texName}_diff.jpg`,
-    aoMap:       `public/textures/floor/${texName}/${texName}_ao.jpg`,
-    armMap:      `public/textures/floor/${texName}/${texName}_arm.jpg`,
-    normalMap:   `public/textures/floor/${texName}/${texName}_nor.jpg`,
-    roughnessMap:`public/textures/floor/${texName}/${texName}_rough.jpg`,
+    diffuseMap:  `textures/floor/${texName}/${texName}_diff.jpg`,
+    aoMap:       `textures/floor/${texName}/${texName}_ao.jpg`,
+    armMap:      `textures/floor/${texName}/${texName}_arm.jpg`,
+    normalMap:   `textures/floor/${texName}/${texName}_nor.jpg`,
+    roughnessMap:`textures/floor/${texName}/${texName}_rough.jpg`,
 };
 const ENV_OPTIONS = {
     textureRepeat:    1,
@@ -155,7 +155,7 @@ function initPhysics() {
 async function spawnMap(scene, manager) {
     return new Promise((resolve) => {
         const loader = new GLTFLoader(manager);
-        loader.load('public/models/city.glb', (gltf) => {
+        loader.load('models/city.glb', (gltf) => {
             const cityScene = gltf.scene;
 
             cityScene.scale.setScalar(MAP_SCALE);
@@ -186,7 +186,7 @@ async function spawnMap(scene, manager) {
 async function spawnBuildingColliders(manager) {
     return new Promise((resolve) => {
         const loader = new GLTFLoader(manager);
-        loader.load('public/models/buildings.glb', (gltf) => {
+        loader.load('models/buildings.glb', (gltf) => {
             const root = gltf.scene;
             root.scale.setScalar(MAP_SCALE);
             root.position.set(MAP_OFFSET.x, MAP_OFFSET.y, MAP_OFFSET.z); // align with visual map
@@ -229,7 +229,7 @@ function drawCar(scene, manager) {
     car = new THREE.Group();
     const loader = new GLTFLoader(manager);
 
-    loader.load('public/models/car.glb', (gltf) => {
+    loader.load('models/car.glb', (gltf) => {
         const carModel = gltf.scene;
         carModel.scale.set(0.015, 0.015, 0.015);
         carModel.rotation.y = Math.PI;
@@ -241,7 +241,7 @@ function drawCar(scene, manager) {
     const rotationFix = new THREE.Quaternion();
     rotationFix.setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0));
 
-    loader.load('public/models/wheel.glb', (gltf) => {
+    loader.load('models/wheel.glb', (gltf) => {
         const wheelTemplate = gltf.scene.children[0];
         wheelTemplate.scale.set(0.015, 0.015, 0.015);
         wheelTemplate.rotation.x = Math.PI;
